@@ -1,5 +1,7 @@
 # KneE-PAD: Correct vs Wrong Squat Classification
 
+![tests](https://github.com/EsraaAsker/kneepad-correct-wrong-classification/actions/workflows/tests.yml/badge.svg)
+
 Exercise-quality classification on knee-pad wearable data. The question is narrow: from a short window of two IMUs, can a model tell a correctly performed squat trial from a faulty one, and how much of the difficulty sits in a single error class.
 
 ## Protocol
@@ -40,9 +42,17 @@ pip install -r requirements.txt
 python src/run_correct_wrong_hierarchical.py
 ```
 
-The script expects the feature matrix and the fold assignment from the master's pipeline. Point `KNEEPAD_ROOT` at the folder that holds them, or edit `BASE` at the top of the script; the default is the original working directory.
+The script expects the feature matrix and the fold assignment from the master's pipeline. Point `KNEEPAD_ROOT` at the folder that holds them; the default is `./kneepad_data` next to the script, and nothing else in the code assumes a machine-specific path.
 
 XGBoost is used when it is installed and skipped when it is not.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+Five tests keep the published tables honest: the script parses and reads `KNEEPAD_ROOT` without hardcoding a home directory, the summary table holds the eight models with every metric inside [0, 1], the confusion tables hold 8 models x 20 folds x 3 classes, and the class-balanced ExtraTrees model is the one the README names as strongest. CI runs them on every push.
 
 ## Note on the data
 
