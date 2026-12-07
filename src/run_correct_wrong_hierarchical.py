@@ -15,7 +15,7 @@ try:
 except Exception:
     HAS_XGB=False
 
-BASE=Path(os.environ.get('KNEEPAD_ROOT','/home/ubuntu/work'))
+BASE=Path(os.environ.get('KNEEPAD_ROOT','kneepad_data')).expanduser()
 FEAT=BASE/'true_trial_window_results/window_features_no_aug.csv'
 FOLDS=BASE/'main_trial_window_pipeline/fold_assignments.csv'
 OUT=BASE/'correct_wrong_hierarchical_results'; OUT.mkdir(exist_ok=True)
